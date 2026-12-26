@@ -1,0 +1,21 @@
+{
+  "name": "student-registry",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js",
+    "build": "node --check dev-server.js && node --check student-registry/server.js && node --check student-registry/db.js && node --check student-registry/views.js",
+    "lint": "node --check dev-server.js && node --check student-registry/server.js && node --check student-registry/db.js && node --check student-registry/views.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mongoose": "^9.13.6"
+  }
+}
