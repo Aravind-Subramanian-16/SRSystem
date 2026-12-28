@@ -43,14 +43,14 @@ const FIELDS = [['student_id', 'Student ID'], ['name', 'Name'], ['email', 'Email
 
 function studentForm(s, action, isNew, button = isNew ? 'Create student' : 'Save changes', cancel = '/admin') {
   const inputs = FIELDS.map(([key, label, type = 'text']) => {
-    const attrs = `id="${key}" name="${key}"`;
+    const attrs = `id="${key}" name="${key}" required`;
     let input = `<input ${attrs} type="${type}" value="${esc(s[key])}">`;
     if (key === 'year') input = `<select ${attrs}><option value="">Select year</option>${[1, 2, 3, 4].map(y => `<option value="${y}"${Number(s.year) === y ? ' selected' : ''}>${y}</option>`).join('')}</select>`;
     if (key === 'address') input = `<textarea ${attrs} rows="3">${esc(s.address)}</textarea>`;
     return `<div class="${key === 'address' ? 'full' : ''}"><label for="${key}">${label}</label>${input}</div>`;
   }).join('');
-  return `<form method="post" action="${action}" class="card grid" novalidate>${inputs}
-${isNew ? `<div class="full">${field('password', 'Login password (8 or more characters)', 'password')}</div>` : ''}
+  return `<form method="post" action="${action}" class="card grid">${inputs}
+${isNew ? `<div class="full"><label for="password">Login password (8 or more characters)</label><input id="password" name="password" type="password" required minlength="8"></div>` : ''}
 <div class="full"><button>${button}</button> <a href="${cancel}">Cancel</a></div></form>`;
 }
 
